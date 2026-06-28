@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Sociology Glossary A–Z</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink: #1a1410;
+  --paper: #f6f2ea;
+  --rule: #c8b89a;
+  --accent: #2e4a6b;
+  --highlight: #8b3a2a;
+  --muted: #7a6e62;
+  --tag-bg: #2e4a6b;
+  --tag-fg: #f6f2ea;
+  --entry-border: #e2d9cc;
+  --hover-bg: #ede8df;
+  --sidebar-w: 220px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 300;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  position: fixed;
+  top: 0; left: 0;
+  background: #1a1410;
+  color: #c8b89a;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-head {
+  padding: 1.4rem 1.2rem 1rem;
+  border-bottom: 1px solid #333;
+}
+
+.sidebar-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #f6f2ea;
+  line-height: 1.2;
+}
+
+.sidebar-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #666;
+  margin-top: 0.3rem;
+}
+
+.sidebar-search {
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.sidebar-search input {
+  width: 100%;
+  background: #2a2420;
+  border: 1px solid #444;
+  color: #f6f2ea;
+  padding: 0.4rem 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  outline: none;
+}
+.sidebar-search input::placeholder { color: #666; }
+.sidebar-search input:focus { border-color: var(--rule); }
+
+.alpha-nav {
+  padding: 0.6rem 0;
+  flex: 1;
+}
+
+.alpha-letter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 1.2rem;
+  cursor: pointer;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #888;
+  transition: all 0.15s;
+  text-decoration: none;
+}
+.alpha-letter:hover, .alpha-letter.active {
+  color: var(--rule);
+  background: #2a2420;
+}
+.alpha-letter .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: #555;
+}
+.alpha-letter:hover .count, .alpha-letter.active .count { color: #888; }
+
+.sidebar-filters {
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.filter-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #555;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.filter-pill {
+  display: inline-block;
+  margin: 0.2rem 0.2rem 0 0;
+  padding: 0.2rem 0.55rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  border: 1px solid #444;
+  color: #888;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.filter-pill:hover, .filter-pill.active {
+  background: var(--accent);
+  color: #f6f2ea;
+  border-color: var(--accent);
+}
+
+.term-count {
+  padding: 0.6rem 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: #555;
+  border-top: 1px solid #2a2a2a;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── MASTHEAD ── */
+.masthead {
+  padding: 2.5rem 2.5rem 1.5rem;
+  border-bottom: 3px double var(--rule);
+}
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.masthead h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.masthead h1 em {
+  color: var(--highlight);
+  font-style: normal;
+}
+
+.masthead-meta {
+  margin-top: 0.8rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.meta-chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-left: 2px solid var(--rule);
+  padding-left: 0.6rem;
+}
+
+/* ── CONTENT ── */
+.content {
+  padding: 0 2.5rem 4rem;
+}
+
+/* ── LETTER SECTION ── */
+.letter-section {
+  padding-top: 2rem;
+}
+
+.letter-anchor {
+  display: block;
+  position: relative;
+  top: -80px;
+  visibility: hidden;
+}
+
+.letter-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--rule);
+  margin-bottom: 0.2rem;
+}
+
+.letter-big {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: var(--rule);
+  line-height: 1;
+}
+
+.letter-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.letter-name {
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.letter-n {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  color: #bbb;
+  letter-spacing: 0.1em;
+}
+
+/* ── ENTRY ── */
+.entry {
+  border-bottom: 1px solid var(--entry-border);
+  padding: 1rem 0.6rem;
+  cursor: pointer;
+  transition: background 0.1s;
+  border-radius: 2px;
+}
+
+.entry:hover {
+  background: var(--hover-bg);
+}
+
+.entry-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+.term {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.thinker-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  background: var(--tag-bg);
+  color: var(--tag-fg);
+  padding: 0.12rem 0.45rem;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.toggle-hint {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: #bbb;
+  margin-left: auto;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+.entry:hover .toggle-hint { color: var(--muted); }
+.entry.open .toggle-hint::after { content: '▲'; }
+.toggle-hint::after { content: '▼'; }
+
+.definition {
+  margin-top: 0.3rem;
+  font-size: 0.92rem;
+  color: #2a2420;
+  line-height: 1.65;
+}
+
+.details {
+  display: none;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed var(--entry-border);
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.7rem 1.5rem;
+}
+
+.entry.open .details {
+  display: grid;
+}
+
+.detail-block { }
+
+.detail-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.detail-val {
+  font-size: 0.83rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.detail-val strong {
+  font-weight: 400;
+  font-style: italic;
+  color: var(--highlight);
+}
+
+.entry.hidden { display: none; }
+.letter-section.hidden { display: none; }
+
+/* ── MOBILE ── */
+@media (max-width: 700px) {
+  .sidebar {
+    width: 100%;
+    min-height: auto;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .sidebar-head { flex: 1 1 100%; }
+  .sidebar-search { flex: 1 1 100%; }
+  .alpha-nav { display: flex; flex-wrap: wrap; padding: 0.4rem; flex: 1 1 100%; }
+  .alpha-letter { padding: 0.3rem 0.5rem; font-size: 0.85rem; }
+  .sidebar-filters, .term-count { flex: 1 1 50%; }
+  body { flex-direction: column; }
+  .main { margin-left: 0; }
+  .content { padding: 0 1rem 3rem; }
+  .masthead { padding: 1.5rem 1rem 1rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════════ SIDEBAR ════════ -->
+<nav class="sidebar">
+  <div class="sidebar-head">
+    <div class="sidebar-title">Sociology<br>Glossary A–Z</div>
+    <div class="sidebar-sub">UPSC · IGNOU MA Sociology</div>
+  </div>
+
+  <div class="sidebar-search">
+    <input type="text" id="searchInput" placeholder="Search term…" oninput="doSearch()">
+  </div>
+
+  <div class="alpha-nav" id="alphaNav">
+    <!-- filled by JS -->
+  </div>
+
+  <div class="sidebar-filters">
+    <span class="filter-label">Filter</span>
+    <span class="filter-pill active" onclick="setFilter('all',this)">All</span>
+    <span class="filter-pill" onclick="setFilter('thinker',this)">Has Thinker</span>
+    <span class="filter-pill" onclick="setFilter('india',this)">India Example</span>
+  </div>
+
+  <div class="term-count" id="termCount">200 terms</div>
+</nav>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main">
+  <div class="masthead">
+    <div class="eyebrow">Complete Reference · UPSC Sociology Optional · IGNOU MA Sociology</div>
+    <h1>Sociology Glossary<br><em>A to Z</em></h1>
+    <div class="masthead-meta">
+      <span class="meta-chip">200 + Terms</span>
+      <span class="meta-chip">26 Letters</span>
+      <span class="meta-chip">Key Thinkers Linked</span>
+      <span class="meta-chip">India Examples Included</span>
+    </div>
+  </div>
+
+  <div class="content" id="glossaryContent">
+    <!-- Rendered by JS -->
+  </div>
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════
+// GLOSSARY DATA
+// Each entry: { term, thinker (opt), india (bool), def, details: [{label,val}] }
+// ═══════════════════════════════════════════════════
+const GLOSSARY = [
+  // ── A ──
+  {letter:'A', term:'Abstraction', def:'A concept or idea that cannot be directly observed but is used to explain social reality.', details:[{label:'Example',val:'Concepts like "power", "justice", "culture" cannot be touched or seen, yet they shape social life.'},{label:'In Sociology',val:'Theories are built on abstractions — general ideas extracted from specific observations.'},{label:'Key Distinction',val:'Abstraction ≠ vagueness. Good sociological abstractions are precisely defined and empirically grounded.'}]},
+  {letter:'A', term:'Achieved Status', thinker:'Linton', def:'A social position that a person earns through effort, talent, education, or accomplishment.', india:true, details:[{label:'Examples',val:'Becoming a doctor, IAS officer, or professor.'},{label:'India Example',val:'A Dalit student who becomes a Supreme Court judge through education — achieved status overrides ascribed status in formal terms.'},{label:'Opposite',val:'Ascribed Status — a position assigned at birth (caste, gender, race).'}]},
+  {letter:'A', term:'Agency', thinker:'Giddens', def:'The capacity of individuals to act independently, make choices, and influence the social world around them.', india:true, details:[{label:'Example',val:'A woman in a conservative family choosing to pursue higher education and a career despite social pressure.'},{label:'India Example',val:'Ambedkar\'s own life — using education and law to challenge the ascribed position imposed by caste.'},{label:'Tension',val:'Agency vs. Structure: sociologists debate how much individuals can act freely versus being shaped by social structures.'}]},
+  {letter:'A', term:'Alienation', thinker:'Marx', def:'The estrangement of workers from the products of their labour, the process of production, other workers, and their own human potential.', details:[{label:'Four Types (Marx)',val:'Alienation from the product, from the act of production, from fellow workers, and from one\'s own "species-being" (human potential).'},{label:'Example',val:'A factory worker on an assembly line who tightens one bolt all day has no connection to the finished car, no creative input, and no sense of self-expression.'},{label:'Broader Use',val:'Modern sociologists extend alienation to bureaucratic work, digital labour, and consumerism.'}]},
+  {letter:'A', term:'Anomie', thinker:'Durkheim · Merton', def:'A condition where social norms are absent, weak, or conflicting, leaving individuals without clear moral guidance.', india:true, details:[{label:'Durkheim\'s Use',val:'Anomie occurs during rapid social change (e.g., industrialization) when old norms collapse before new ones are established. Linked to higher suicide rates.'},{label:'Merton\'s Use',val:'Anomie arises when a society promotes success goals (e.g., wealth) but denies legitimate means to many — leading to deviance, crime, or withdrawal.'},{label:'India Example',val:'Urban migrants who leave village norms behind and have not yet internalized city norms may experience anomie.'}]},
+  {letter:'A', term:'Ascribed Status', thinker:'Linton', def:'A social position assigned to a person at birth or involuntarily, based on characteristics beyond their control.', india:true, details:[{label:'Examples',val:'Caste, gender, race, nationality, birth order.'},{label:'India Example',val:'Being born into a Brahmin family assigns ritual status and social privileges regardless of personal merit.'},{label:'Significance',val:'In traditional societies, ascribed status largely determines life chances; modern societies ideally shift toward achieved status.'}]},
+  {letter:'A', term:'Authority', thinker:'Weber', def:'Legitimate power — power that is accepted and recognized as rightful by those subject to it.', details:[{label:'Weber\'s Three Types',val:'Traditional authority (customs and heritage); Charismatic authority (personal qualities of a leader); Legal-Rational authority (rules and law — the modern state).'},{label:'Example',val:'A court judge\'s verdict is authority (legal-rational); a religious guru\'s command may rest on charismatic authority.'},{label:'Key Distinction',val:'Authority ≠ Power. Power can be exercised by force; authority is obeyed because it is seen as legitimate.'}]},
+
+  // ── B ──
+  {letter:'B', term:'Base and Superstructure', thinker:'Marx', def:'In Marxist theory, the economic base (mode of production) shapes and determines the superstructure (laws, politics, religion, culture, education).', details:[{label:'Base',val:'The economic foundation — the forces and relations of production.'},{label:'Superstructure',val:'All non-economic institutions — law, religion, family, education, politics — which reflect and justify the base.'},{label:'Example',val:'A capitalist economy (base) produces an ideology of individual achievement and meritocracy (superstructure) that justifies inequality.'},{label:'Criticism',val:'Later Marxists (Gramsci, Althusser) argued the superstructure is not simply a mirror — it has relative autonomy.'}]},
+  {letter:'B', term:'Belief', def:'A conviction or acceptance that something is true, which guides behaviour and social interaction.', india:true, details:[{label:'Example',val:'Belief in karma shapes how people understand suffering and social hierarchy in Indian society.'},{label:'Sociological Interest',val:'Sociologists study how beliefs are socially produced, maintained, and challenged — not whether they are personally true.'},{label:'Related',val:'Belief systems (religion, ideology) are key institutions of social integration.'}]},
+  {letter:'B', term:'Bourgeoisie', thinker:'Marx', def:'The capitalist class — those who own the means of production (factories, land, capital) and employ the proletariat.', details:[{label:'Example',val:'Factory owners, large landholders, corporate executives.'},{label:'Marx\'s Argument',val:'The bourgeoisie exploit the proletariat by extracting surplus value from their labour and use the state, law, and ideology to protect their interests.'},{label:'Related',val:'Petty bourgeoisie — small business owners and professionals who own modest means of production but employ few workers.'}]},
+  {letter:'B', term:'Bureaucracy', thinker:'Weber', def:'A formal organization characterized by a clear hierarchy, written rules, specialization of roles, impersonality, and appointment based on merit.', india:true, details:[{label:'Weber\'s Ideal Type',val:'Six features: fixed division of labour, hierarchy of offices, written documents, specialized training, full-time officials, and management by general rules.'},{label:'India Example',val:'The Indian Administrative Service (IAS) is a classic bureaucracy — hierarchical, rule-bound, and merit-selected (in theory).'},{label:'Criticism',val:'Weber acknowledged bureaucracy\'s "iron cage" — its tendency to become rigid, dehumanizing, and an end in itself.'}]},
+
+  // ── C ──
+  {letter:'C', term:'Capital (Forms of)', thinker:'Bourdieu', def:'Resources of different types that confer advantages in social life — economic, social, cultural, and symbolic capital.', details:[{label:'Economic Capital',val:'Money, property, financial assets.'},{label:'Social Capital',val:'Networks of relationships and social connections that can be mobilized for advantage.'},{label:'Cultural Capital',val:'Knowledge, education, manners, tastes — especially the kind valued by the dominant class. Exists in embodied (habits), objectified (books), and institutionalized (degrees) forms.'},{label:'Symbolic Capital',val:'Prestige, honour, recognition — the most legitimized form of capital.'},{label:'Example',val:'An elite school student has economic capital (fees paid), cultural capital (accent, manners), and social capital (alumni network).'}]},
+  {letter:'C', term:'Capitalism', thinker:'Marx · Weber', def:'An economic system based on private ownership of the means of production, wage labour, and production for profit in a competitive market.', india:true, details:[{label:'Key Features',val:'Private property, capital accumulation, wage labour, market exchange, profit motive.'},{label:'Marx\'s Critique',val:'Capitalism is inherently exploitative — based on extracting surplus value — and produces class conflict.'},{label:'Weber\'s View',val:'Capitalism arose from the "Protestant Ethic" — a religious culture that valued hard work, thrift, and profit-seeking as moral duties.'},{label:'India',val:'Post-1991 liberalization intensified capitalist relations in India, transforming agriculture, industry, and social structure.'}]},
+  {letter:'C', term:'Caste', def:'A hereditary, hierarchical system of social stratification based on birth, associated with ritual purity/pollution, occupational specialization, and endogamy (marriage within the group).', india:true, details:[{label:'India Context',val:'The varna system (Brahmin, Kshatriya, Vaishya, Shudra) and jati (sub-castes) structure social life — from marriage to occupation to access to resources.'},{label:'Key Thinkers',val:'Ghurye (caste as social institution), Ambedkar (caste as graded inequality and oppression), Srinivas (Sanskritization and caste mobility).'},{label:'Modern Relevance',val:'Caste intersects with class, gender, and religion; caste discrimination persists despite constitutional prohibition.'}]},
+  {letter:'C', term:'Class', thinker:'Marx · Weber', def:'A social group defined by its economic position — particularly in relation to ownership of property and means of production.', details:[{label:'Marx\'s View',val:'Two main classes: bourgeoisie (owners) and proletariat (workers). Class is objective and determined by relation to means of production.'},{label:'Weber\'s View',val:'Class is one dimension of stratification, alongside status (social honour) and party (political power). Class is based on market position, not just ownership.'},{label:'Modern Use',val:'Sociologists now identify upper, middle, and working classes, with further subdivisions (e.g., the precariat, the professional-managerial class).'}]},
+  {letter:'C', term:'Class Consciousness', thinker:'Marx', def:'The awareness of a social class of its own interests, its position in the economic structure, and its relationship to other classes.', details:[{label:'Marx\'s Argument',val:'Workers begin as a "class in itself" (sharing objective conditions) but must become a "class for itself" (with shared awareness and political will to act).'},{label:'Example',val:'Trade unions develop class consciousness — workers recognizing shared interests against employers and organizing collectively.'},{label:'Opposite',val:'False Consciousness — when workers hold beliefs that serve capitalist interests rather than their own.'}]},
+  {letter:'C', term:'Collective Conscience', thinker:'Durkheim', def:'The totality of beliefs and sentiments common to a society\'s members, which forms a determinate system with a life of its own.', india:true, details:[{label:'Key Idea',val:'The collective conscience is not the sum of individual consciences — it is a social fact that transcends individuals and constrains them.'},{label:'Function',val:'It integrates society by creating shared moral bonds. Strong in traditional (mechanical solidarity) societies; weaker in modern (organic solidarity) societies.'},{label:'India Example',val:'The shared belief in non-violence (ahimsa) as a moral value in Indian society is an element of collective conscience.'}]},
+  {letter:'C', term:'Colonialism', def:'The political, economic, and cultural domination of one society over another, involving conquest, exploitation, and the imposition of the colonizer\'s culture.', india:true, details:[{label:'India Example',val:'British colonialism (1757–1947) transformed India\'s economy, social structure, law, and education — introducing new class formations and disrupting indigenous institutions.'},{label:'Sociological Impact',val:'Created new social hierarchies, disrupted caste and tribal structures, introduced English-medium education and Western legal systems.'},{label:'Related',val:'Post-colonialism (Said, Fanon) — the study of cultural and psychological legacies of colonial rule.'}]},
+  {letter:'C', term:'Conflict Theory', thinker:'Marx · Dahrendorf · Coser', def:'A theoretical perspective that views society as characterized by inequality and conflict between groups competing for power and resources.', details:[{label:'Core Assumption',val:'Society is not a harmonious system but a site of struggle. Social order is maintained by domination, not consensus.'},{label:'Key Thinkers',val:'Marx (class conflict), Dahrendorf (authority conflict), Coser (functions of social conflict).'},{label:'Criticism',val:'Accused of overemphasizing conflict and neglecting social stability, cooperation, and consensus.'}]},
+  {letter:'C', term:'Cultural Capital', thinker:'Bourdieu', def:'Non-financial social assets — knowledge, skills, education, and cultural tastes — that promote social mobility in a stratified society.', india:true, details:[{label:'Three Forms',val:'Embodied (pronunciation, manners, way of speaking); Objectified (books, art); Institutionalized (degrees, credentials).'},{label:'India Example',val:'Students from English-medium schools have embodied cultural capital (fluency, accent) that advantage them in competitive examinations and job markets over vernacular-medium peers.'},{label:'Key Insight',val:'Cultural capital is unequally distributed — elite families transmit it to children through socialization, reproducing class inequality across generations.'}]},
+  {letter:'C', term:'Cultural Lag', thinker:'Ogburn', def:'The period of maladjustment when the non-material aspects of culture (values, norms, laws) fail to keep pace with changes in material culture (technology).', india:true, details:[{label:'Example',val:'The internet transformed communication within years, but laws governing online privacy, cybercrime, and data protection took decades to develop.'},{label:'India Example',val:'Mobile technology spread rapidly across rural India, but social norms around women\'s access to phones in conservative households adapted much more slowly.'},{label:'Significance',val:'Cultural lag produces social tensions and policy challenges — a key concept in sociology of technology.'}]},
+  {letter:'C', term:'Cultural Relativism', def:'The principle that a culture should be understood and evaluated on its own terms, according to its own values and context, not judged by the standards of another culture.', details:[{label:'Origin',val:'Developed by Franz Boas and Margaret Mead in reaction against 19th-century evolutionary ethnocentrism.'},{label:'Example',val:'Understanding the practice of dowry in India requires examining its social functions, historical context, and meanings within Indian society — not simply condemning it by Western standards.'},{label:'Limit',val:'Taken to an extreme, cultural relativism can justify practices that violate human rights. Sociologists balance understanding with critical analysis.'}]},
+  {letter:'C', term:'Culture', def:'The totality of learned, shared patterns of beliefs, values, norms, symbols, language, and practices that members of a society use to make sense of life.', details:[{label:'Components',val:'Material culture (objects, technology) and non-material culture (language, beliefs, norms, values, symbols).'},{label:'Key Feature',val:'Culture is learned (not innate), shared (social), transmitted (across generations), and dynamic (changes over time).'},{label:'Sociological Importance',val:'Culture is both a product of social interaction and a force that shapes it — through socialization, it becomes internalized in individuals.'}]},
+
+  // ── D ──
+  {letter:'D', term:'Demography', def:'The scientific study of human populations — their size, structure, distribution, growth, and change through birth, death, and migration.', india:true, details:[{label:'Key Measures',val:'Birth rate, death rate, infant mortality rate, fertility rate, life expectancy, sex ratio, age structure.'},{label:'India Example',val:'India\'s "demographic dividend" — a large working-age population relative to dependents — is seen as a potential growth engine if education and employment are adequate.'},{label:'UPSC Angle',val:'Population policy, urbanization, ageing, and migration are major UPSC topics drawn from demography.'}]},
+  {letter:'D', term:'Deviance', thinker:'Durkheim · Merton · Becker', def:'Behaviour, belief, or condition that violates the norms of a social group and is subject to negative social reactions.', india:true, details:[{label:'Durkheim\'s View',val:'Deviance is a normal and universal feature of all societies. It helps define moral boundaries and can even drive social change.'},{label:'Merton\'s Strain Theory',val:'Deviance results from a gap between culturally approved goals (success, wealth) and socially available means. Responses include conformity, innovation, ritualism, retreatism, or rebellion.'},{label:'Becker\'s Labelling Theory',val:'"Deviance is not a quality of the act but rather a consequence of the application of rules and sanctions by others." — becoming deviant is a social process of being labelled.'},{label:'India Example',val:'Widows historically labelled deviant for remarrying — deviance defined by the dominant group\'s norms, not by any inherent harm.'}]},
+  {letter:'D', term:'Dialectic', thinker:'Hegel · Marx', def:'A method of analysis based on the idea that change emerges from the tension and conflict between opposing forces.', details:[{label:'Hegel\'s Formula',val:'Thesis (an idea) → Antithesis (its contradiction) → Synthesis (a new, higher resolution).'},{label:'Marx\'s Dialectical Materialism',val:'Applied to material/economic conditions: feudalism (thesis) generates capitalist opposition (antithesis), which may lead to socialism (synthesis).'},{label:'Use in Sociology',val:'Helps explain how social contradictions — class conflict, gender inequality — drive historical change rather than smooth evolution.'}]},
+  {letter:'D', term:'Differentiation', thinker:'Spencer · Parsons', def:'The process by which social institutions become more specialized and distinct as society grows more complex.', details:[{label:'Example',val:'In simple societies, the family handles education, religion, health, and economy. In modern societies, each becomes a separate specialized institution.'},{label:'Parsons\' View',val:'Structural differentiation is the key feature of modernization — societies become more adaptive as they develop specialized subsystems.'},{label:'Criticism',val:'Differentiation can cause fragmentation — specialized institutions may lose connection to the whole, producing anomie or loss of community.'}]},
+  {letter:'D', term:'Discrimination', def:'The unequal, unfair treatment of individuals or groups based on their identity — caste, race, religion, gender, ethnicity, or disability.', india:true, details:[{label:'Key Distinction',val:'Prejudice is an attitude; discrimination is the action. You can be prejudiced without discriminating (or vice versa in institutional settings).'},{label:'Types',val:'Direct (explicit exclusion) and Institutional (embedded in policies and systems, even without conscious intent).'},{label:'India Example',val:'Caste-based discrimination in access to temples, water sources, education, and employment — constitutionally prohibited under Article 17 but socially persistent.'}]},
+  {letter:'D', term:'Division of Labour', thinker:'Durkheim · Marx · Smith', def:'The specialization of roles and tasks, so that different individuals or groups perform different productive activities.', india:true, details:[{label:'Durkheim\'s View',val:'Modern division of labour creates organic solidarity — people become interdependent because they do different things. It integrates society differently from traditional mechanical solidarity.'},{label:'Marx\'s View',val:'Division of labour under capitalism leads to alienation — workers perform narrow, repetitive tasks and lose connection to the whole product and their creative potential.'},{label:'India Example',val:'The jajmani system in India — a traditional division of labour between caste groups (washerman, potter, blacksmith) organized by hereditary obligation.'}]},
+  {letter:'D', term:'Dysfunction', thinker:'Merton', def:'A consequence of a social institution or practice that disrupts the equilibrium, integration, or functioning of society.', details:[{label:'Example',val:'Education\'s manifest function is to develop skills; a latent dysfunction is the reproduction of inequality — elite schools perpetuate class privilege.'},{label:'Merton\'s Contribution',val:'Moved functionalism beyond simply identifying positive functions. Every institution may have functions and dysfunctions simultaneously.'},{label:'Common Confusion',val:'Dysfunction ≠ failure. The institution continues to exist, but some of its consequences are disruptive.'}]},
+
+  // ── E ──
+  {letter:'E', term:'Ethnocentrism', thinker:'Sumner', def:'The tendency to view one\'s own culture as the natural and superior standard by which all other cultures are judged.', india:true, details:[{label:'Example',val:'Colonial administrators calling Indian arranged marriage "primitive" because it differed from Western romantic norms.'},{label:'India Example',val:'Judging tribal communities by urban middle-class standards of development and progress.'},{label:'Opposite',val:'Cultural relativism — understanding a culture on its own terms without imposing external standards.'}]},
+  {letter:'E', term:'Ethnography', thinker:'Malinowski · Geertz', def:'A qualitative research method in which the researcher immerses themselves in a community for an extended period to observe, participate in, and record social life.', details:[{label:'Core Method',val:'Participant observation — the researcher joins daily activities of the group, not just observes from a distance.'},{label:'Example',val:'Malinowski\'s classic study of the Trobriand Islanders, living among them for two years to understand kinship and exchange systems.'},{label:'Geertz\'s Contribution',val:'"Thick description" — ethnography must interpret the meanings and symbols underlying behaviour, not just describe outward actions.'}]},
+  {letter:'E', term:'Exploitation', thinker:'Marx', def:'The extraction of surplus value from workers — they produce more value than they are paid, and the difference is appropriated by the capitalist class.', india:true, details:[{label:'Mechanism',val:'A worker produces ₹1000 of value per day but receives ₹300 as wages. The remaining ₹700 (surplus value) is the source of profit.'},{label:'Broader Meaning',val:'Exploitation also describes unequal exchanges in gender (unpaid domestic labour), caste (bonded labour, manual scavenging), and colonialism.'},{label:'India Example',val:'Adivasi (tribal) communities displaced from forests for mining — their land (means of production) is appropriated for corporate profit.'}]},
+
+  // ── F ──
+  {letter:'F', term:'False Consciousness', thinker:'Marx · Engels', def:'A situation in which oppressed groups hold beliefs and values that reflect the interests of the dominant class rather than their own, preventing them from recognizing their exploitation.', india:true, details:[{label:'Example',val:'Workers who vote against labour rights because they believe in unrestricted capitalism as natural and inevitable.'},{label:'India Example',val:'Lower-caste individuals accepting caste hierarchy as divinely sanctioned — internalizing the dominant ideology that justifies their own subordination.'},{label:'Opposite',val:'Class consciousness — clear awareness of one\'s real interests and position in the social order.'}]},
+  {letter:'F', term:'Family', thinker:'Murdock · Parsons · Engels', def:'A social institution based on kinship, marriage, or cohabitation, which performs functions of reproduction, primary socialization, and emotional support.', india:true, details:[{label:'Types',val:'Nuclear (parents + children), Joint/Extended, Single-parent, Blended, Same-sex families.'},{label:'Murdock\'s View',val:'The family is universal, performing four functions: sexual regulation, reproduction, economic cooperation, and socialization.'},{label:'Engels\' View',val:'The patriarchal family arose with private property — to ensure legitimate heirs — and is a site of women\'s oppression.'},{label:'India Example',val:'The joint family serves as a social security institution — pooling income, sharing childcare, and supporting the elderly without a welfare state.'}]},
+  {letter:'F', term:'Feminism', thinker:'de Beauvoir · Millet · hooks · Pateman', def:'A theoretical perspective and social movement that analyses and challenges gender-based inequality, the subordination of women, and patriarchal power structures.', india:true, details:[{label:'Liberal Feminism',val:'Seeks equality through legal and political reform — equal pay, voting rights, educational access.'},{label:'Radical Feminism',val:'Patriarchy is the fundamental system of oppression; "the personal is political." Focus on body, sexuality, and reproduction.'},{label:'Socialist Feminism',val:'Gender oppression is inseparable from capitalist exploitation — women\'s domestic labour reproduces the labour force for capital.'},{label:'India Example',val:'The Chipko movement, Self-Employed Women\'s Association (SEWA), and campaigns against dowry deaths reflect Indian feminist activism.'}]},
+  {letter:'F', term:'Folkways', thinker:'Sumner', def:'Informal social customs and conventions that guide everyday behaviour in a society, whose violation produces mild disapproval rather than severe punishment.', details:[{label:'Examples',val:'Queuing in order; greeting elders respectfully; not talking with one\'s mouth full; removing shoes before entering a temple.'},{label:'Distinction from Mores',val:'Folkways are casual customs; mores (pronounced more-ayz) are stronger moral norms whose violation causes outrage (e.g., incest taboo). Laws are codified and enforced by the state.'},{label:'Significance',val:'Folkways maintain social order at the everyday level without formal enforcement.'}]},
+  {letter:'F', term:'Functionalism', thinker:'Durkheim · Parsons · Merton', def:'A theoretical perspective that views society as a system of interrelated and interdependent parts, each contributing to the maintenance and stability of the whole.', details:[{label:'Organic Analogy',val:'Society is like a living organism — just as a body has organs with specialized functions, society has institutions (family, education, religion, economy) that fulfil social needs.'},{label:'Parsons\' AGIL Scheme',val:'Societies must fulfil four functions: Adaptation (economy), Goal attainment (politics), Integration (religion/law), Latency/Pattern maintenance (family/education).'},{label:'Merton\'s Refinement',val:'Distinguished manifest functions, latent functions, and dysfunctions. Not all consequences are intended; not all are beneficial.'},{label:'Criticism',val:'Conservative — it naturalizes existing institutions. Also neglects power, conflict, and change.'}]},
+
+  // ── G ──
+  {letter:'G', term:'Gender', thinker:'de Beauvoir · Goffman · Butler', def:'The socially constructed roles, behaviours, attributes, and expectations that a society associates with being masculine or feminine — distinct from biological sex.', india:true, details:[{label:'Key Insight',val:'"One is not born, but rather becomes, a woman." — de Beauvoir. Gender is produced through socialization, performance, and repetition, not biology.'},{label:'Butler\'s Performativity',val:'Gender is not something one has but something one does — it is constantly performed through speech, dress, gesture, and behaviour.'},{label:'India Example',val:'Girls are socialized to be nurturing, demure, and domestic; boys to be assertive and breadwinners — these are gender roles, not biological facts.'}]},
+  {letter:'G', term:'Globalization', def:'The process of increasing interconnectedness and interdependence of economies, cultures, politics, and societies across the world through flows of capital, goods, people, information, and ideas.', india:true, details:[{label:'Dimensions',val:'Economic (global markets, TNCs), Cultural (media, consumption patterns), Political (global governance, NGOs), Technological (internet, transport).'},{label:'India Example',val:'Post-1991 economic liberalization integrated India into global markets — producing a new middle class, IT sector growth, and increased economic inequality simultaneously.'},{label:'Critical View',val:'Globalization is not neutral — it reflects and deepens inequalities between the Global North and Global South.'}]},
+  {letter:'G', term:'Group', def:'A collection of people who share a sense of common identity, interact with each other, and have defined membership.', details:[{label:'Primary Group',val:'Small, intimate, face-to-face group with deep personal bonds (family, close friends). Cooley\'s concept.'},{label:'Secondary Group',val:'Larger, more formal group with impersonal, goal-directed relationships (school, corporation, political party).'},{label:'In-group / Out-group',val:'In-group: "we" — the group one belongs to. Out-group: "they" — perceived as different or inferior. Basis of social prejudice and discrimination.'}]},
+
+  // ── H ──
+  {letter:'H', term:'Habitus', thinker:'Bourdieu', def:'The system of durable, transposable dispositions — unconscious habits, tastes, perceptions, and ways of acting — that individuals acquire through socialization and that shape their behaviour.', india:true, details:[{label:'Key Idea',val:'Habitus is "history turned into nature" — social conditions are internalized so deeply that they feel like second nature, not social construction.'},{label:'Example',val:'A person raised in an elite family naturally speaks, carries themselves, and navigates social situations in ways that confer advantage — without consciously learning "rules."'},{label:'India Example',val:'Upper-caste children internalize ritual practices, language registers, and social attitudes through family socialization — a caste habitus.'}]},
+  {letter:'H', term:'Hegemony', thinker:'Gramsci', def:'The process by which a dominant class maintains its power not just through coercion but through ideological and cultural leadership — making its worldview appear as common sense to all classes.', india:true, details:[{label:'Key Insight',val:'The dominant class rules through consent, not just force. Subordinate groups come to accept the values and interests of the ruling class as their own.'},{label:'Example',val:'"Hard work always brings success" — an ideology that benefits the wealthy by suggesting failure is individual, not structural.'},{label:'India Example',val:'The idea that the caste hierarchy is natural or divinely ordained is an example of hegemonic ideology that long maintained Brahminical dominance.'}]},
+  {letter:'H', term:'Hierarchy', def:'The arrangement of persons, groups, or positions in a ranked order based on power, prestige, wealth, or ritual status.', india:true, details:[{label:'Example',val:'Organizational hierarchy in a bureaucracy; caste hierarchy in Hindu society; gender hierarchy placing men above women.'},{label:'Sociological Significance',val:'Hierarchy structures access to resources, determines life chances, and is reproduced through socialization and institutional practices.'},{label:'India Example',val:'The varna hierarchy places Brahmins at the top and Shudras at the bottom, with Dalits (Untouchables) placed entirely outside the system.'}]},
+
+  // ── I ──
+  {letter:'I', term:'Identity', thinker:'Giddens · Hall', def:'A person\'s sense of who they are — their understanding of themselves in relation to others and to society — which is both individually constructed and socially shaped.', india:true, details:[{label:'Types',val:'Personal identity (individual sense of self); Social identity (membership in groups — gender, caste, religion, nation).'},{label:'Giddens\' View',val:'In modern societies, identity is a reflexive project — individuals continuously construct and revise their self-narrative.'},{label:'India Example',val:'A Dalit intellectual may simultaneously hold identities of caste (stigmatized), education (respected), and political activism (empowered) — multiple, sometimes contradictory identities.'}]},
+  {letter:'I', term:'Ideology', thinker:'Marx · Mannheim · Althusser', def:'A system of ideas, values, and beliefs that represents the interests of a particular group as universal and natural, serving to legitimize existing power relations.', india:true, details:[{label:'Marx\'s View',val:'"The ideas of the ruling class are in every epoch the ruling ideas." Ideology masks exploitation and makes the existing social order appear inevitable.'},{label:'Althusser\'s View',val:'Ideology works through Ideological State Apparatuses (ISAs) — schools, media, religion, family — which reproduce capitalist relations.'},{label:'India Example',val:'The idea that caste-based occupations reflect natural ability and divine will is an ideology that has historically justified Brahminical dominance.'}]},
+  {letter:'I', term:'Industrialization', def:'The large-scale shift from agrarian economies to manufacturing production, characterized by the use of machinery, factory systems, wage labour, and urbanization.', india:true, details:[{label:'Sociological Impact',val:'Created the industrial working class (proletariat), transformed family structure (nuclear family), produced urbanization, and weakened traditional authority.'},{label:'India Example',val:'Nehruvian industrialization (1950s–1960s) through public sector undertakings transformed India\'s economy and created a new urban industrial working class.'},{label:'Related Concepts',val:'Division of labour (Durkheim), alienation (Marx), bureaucracy (Weber), urbanization — all directly tied to industrialization.'}]},
+  {letter:'I', term:'Institution (Social)', def:'A relatively stable cluster of values, norms, roles, and practices organized around a fundamental social need or function.', india:true, details:[{label:'Core Institutions',val:'Family, religion, education, economy, polity/state — the five major institutions studied in sociology.'},{label:'Key Feature',val:'Institutions exist independently of individuals — a family is an institution whether any specific family flourishes or fails.'},{label:'India Example',val:'The caste system is a social institution in India — it organizes marriage (endogamy), occupation, and ritual interaction through a framework of rules and norms.'}]},
+  {letter:'I', term:'Integration (Social)', thinker:'Durkheim', def:'The degree to which individuals are connected to and part of a social community — sharing norms, values, and social bonds.', details:[{label:'Durkheim\'s Use',val:'Linked to his study of suicide — those with too little social integration (egoistic suicide) or too much (altruistic suicide) are at higher risk.'},{label:'Mechanical vs Organic',val:'Traditional societies achieve integration through similarity (mechanical solidarity); modern societies through interdependence from division of labour (organic solidarity).'},{label:'Modern Use',val:'Social integration of minorities, migrants, and marginalized groups is a major policy and sociological concern.'}]},
+  {letter:'I', term:'Interaction (Social)', thinker:'Simmel · Goffman', def:'The process by which people act and react in relation to others, forming the basic building block of social life.', details:[{label:'Simmel\'s View',val:'Society is constructed through countless everyday interactions — conversations, exchanges, conflicts. Sociology should study the forms of interaction.'},{label:'Goffman\'s Dramaturgical Model',val:'Social interaction is like a theatrical performance — people manage impressions, play roles, use "front stage" and "back stage" behaviour.'},{label:'Symbolic Interactionism',val:'Meaning is not fixed — it emerges through social interaction. People interpret and respond to each other\'s actions based on shared symbols (Blumer).'}]},
+
+  // ── J ──
+  {letter:'J', term:'Joint Family', def:'A multi-generational household where several related nuclear families (parents, married sons and their families) live together, share a common kitchen, and pool economic resources.', india:true, details:[{label:'India Context',val:'The joint family is the idealized form of domestic organization in much of India, associated with shared property, collective decision-making, and intergenerational care.'},{label:'Functions',val:'Economic pooling, social security for the elderly, childcare, and socialization of children within kinship norms.'},{label:'Change',val:'Urbanization, migration, and individualism have led to the nuclearization of families — though ties between nuclear households often remain strong (modified extended family).'}]},
+
+  // ── K ──
+  {letter:'K', term:'Kinship', def:'The social recognition of family relationships based on descent (biological connection), marriage (affinal ties), or adoption (fictive kinship).', india:true, details:[{label:'Types of Kinship',val:'Consanguineal (blood relations); Affinal (marriage relations); Fictive (socially recognized bonds without biological/marital basis).'},{label:'Functions',val:'Organizes marriage rules, inheritance, residential patterns, labour sharing, and social support networks.'},{label:'India Example',val:'South Indian kinship systems allow cross-cousin marriage; North Indian systems prohibit it — both are kinship rules that structure social life differently.'}]},
+
+  // ── L ──
+  {letter:'L', term:'Labelling Theory', thinker:'Becker · Lemert', def:'The view that deviance is not an inherent quality of an act but is created by the social reaction to that act — particularly the application of a "deviant" label by powerful social groups.', india:true, details:[{label:'Becker\'s Key Idea',val:'"Deviance is not a quality of the act… but rather a consequence of the application of rules and sanctions by others." The deviant is one to whom the label has been successfully applied.'},{label:'Primary vs Secondary Deviance',val:'Lemert: Primary deviance is the initial act; secondary deviance is the deviant career that develops after a person has accepted the label and reorganized their identity around it.'},{label:'India Example',val:'Women who report sexual assault are often labelled "characterless" — the label shifts stigma from perpetrator to victim, a powerful illustration of how labelling reinforces gender inequality.'}]},
+  {letter:'L', term:'Legitimacy', thinker:'Weber', def:'The quality of being recognized as rightful, valid, and just — applied to power, authority, rules, and social institutions.', details:[{label:'Weber\'s Three Sources',val:'Traditional (custom, heritage), Charismatic (personal authority of a leader), Legal-Rational (impersonal rules and law).'},{label:'Significance',val:'Legitimate power is obeyed willingly; illegitimate power requires constant coercion. Political stability depends on legitimacy.'},{label:'Example',val:'Democratic elections confer legal-rational legitimacy on a government. A coup lacks it and must rely on force.'}]},
+  {letter:'L', term:'Life Chances', thinker:'Weber', def:'The probability of access to goods, a comfortable standard of living, and favourable life conditions, determined primarily by class and social position.', india:true, details:[{label:'Weber\'s Concept',val:'Life chances are not about effort or talent but about structural position — the market opportunities available to a person based on their class.'},{label:'India Example',val:'A Dalit child born in a rural family has significantly different life chances regarding education, employment, health, and justice than an upper-caste child born in an urban professional family.'},{label:'Modern Use',val:'Life chances are shaped by the intersecting structures of class, caste, gender, and location.'}]},
+
+  // ── M ──
+  {letter:'M', term:'Marginalization', def:'The process by which certain groups are pushed to the edges of society, excluded from mainstream economic, political, and cultural participation.', india:true, details:[{label:'Example',val:'Homeless people, sex workers, persons with disabilities, Dalits, Adivasis, and linguistic minorities often face multiple forms of marginalization simultaneously.'},{label:'India Example',val:'Denotified tribes (formerly classified as "criminal tribes" by colonial law) continue to face marginalization despite legal de-notification.'},{label:'Intersectionality',val:'Marginalization is intensified when multiple identities intersect — a Dalit woman faces greater disadvantage than either caste discrimination or gender discrimination alone would produce.'}]},
+  {letter:'M', term:'Marriage', def:'A socially recognized and regulated union between individuals that establishes rights and obligations regarding sexuality, property, children, and mutual support.', india:true, details:[{label:'Types',val:'Monogamy (one spouse), Polygamy (multiple spouses — Polygyny: one husband, multiple wives; Polyandry: one wife, multiple husbands), Endogamy (marriage within group), Exogamy (marriage outside group).'},{label:'India Example',val:'Caste endogamy (marrying within caste/jati) is the dominant norm in India, enforced through family and community pressure, and sometimes violence against inter-caste couples.'},{label:'Functions',val:'Regulates sexual access, establishes legitimacy of children, organizes inheritance, and creates kinship alliances.'}]},
+  {letter:'M', term:'Micro vs Macro Sociology', def:'Micro sociology focuses on small-scale, face-to-face interactions between individuals. Macro sociology examines large-scale social structures, institutions, and systems.', details:[{label:'Micro Examples',val:'Symbolic interactionism (Blumer), Goffman\'s dramaturgical model, ethnomethodology — studying how people construct meaning in everyday life.'},{label:'Macro Examples',val:'Functionalism, Conflict theory, World-systems theory — studying society-wide structures, class systems, state power, global inequality.'},{label:'Bridge',val:'Giddens\' structuration theory attempts to bridge micro and macro — structure and agency are mutually constituted.'}]},
+  {letter:'M', term:'Migration', def:'The movement of people from one place to another — across regional, national, or international boundaries — in search of livelihood, security, or a better life.', india:true, details:[{label:'Types',val:'Internal migration (rural to urban, seasonal labour), International migration, Voluntary vs Forced (refugees, displaced persons).'},{label:'India Example',val:'The massive seasonal migration of construction workers and agricultural labourers from Bihar and UP to cities like Delhi, Mumbai, and Surat — starkly visible during the COVID-19 lockdown of 2020.'},{label:'Sociological Impact',val:'Migration transforms social structures at both origin and destination — remittances, social mobility, family separation, and cultural exchange.'}]},
+  {letter:'M', term:'Modernization', thinker:'Parsons · Rostow', def:'The process of social transformation through which societies transition from traditional to modern, characterized by industrialization, urbanization, secularization, democracy, and rational-scientific thinking.', india:true, details:[{label:'Key Features',val:'Rationality over tradition; achievement over ascription; universalism over particularism; specialization; bureaucracy.'},{label:'Modernization Theory',val:'Developed in the 1950s–60s, argued all societies follow the same path of development. Criticized for being Eurocentric and justifying Western dominance.'},{label:'India',val:'Nehru\'s vision of India as a modern, secular, scientific nation embedded modernization as a state ideology. Dams were called "temples of modern India."'}]},
+  {letter:'M', term:'Mode of Production', thinker:'Marx', def:'The combination of the forces of production (tools, technology, labour) and the relations of production (who owns what, who works for whom) that characterizes a given historical period.', details:[{label:'Historical Modes',val:'Primitive communism → Slavery → Feudalism → Capitalism → (potential) Socialism/Communism.'},{label:'Key Idea',val:'The mode of production determines the character of society — its class structure, culture, law, and politics (the superstructure).'},{label:'Example',val:'In feudalism, lords own land and serfs provide labour in exchange for protection. In capitalism, capitalists own factories and workers sell their labour for wages.'}]},
+  {letter:'M', term:'Mobility (Social)', def:'The movement of individuals or groups between different social positions in the stratification hierarchy.', india:true, details:[{label:'Types',val:'Vertical mobility (upward or downward movement in ranking); Horizontal mobility (movement at the same level, e.g., job change without status change); Intergenerational vs Intragenerational mobility.'},{label:'India Example',val:'Reservation policies (affirmative action) are designed to enable upward social mobility for Scheduled Castes and Scheduled Tribes who have been systematically excluded from education and employment.'},{label:'Open vs Closed Systems',val:'Caste is a relatively closed system (mobility constrained by birth); class is more open (mobility possible through economic achievement).'}]},
+
+  // ── N ──
+  {letter:'N', term:'Nation and Nationalism', thinker:'Anderson · Gellner', def:'A nation is a community of people sharing a sense of common identity, history, culture, or territory. Nationalism is the ideology that holds that political and national units should be congruent.', india:true, details:[{label:'Anderson\'s View',val:'Nations are "imagined communities" — members will never meet most of their fellow nationals, yet feel a sense of communion. Print capitalism created the shared language that made this possible.'},{label:'India Example',val:'The Indian national movement constructed a pan-Indian identity across immense linguistic, religious, and caste diversity — a project of imagination and institution-building.'},{label:'Problem',val:'Nationalism can be inclusive (civic nationalism) or exclusionary (ethnic nationalism) — the latter can produce violence against minorities.'}]},
+  {letter:'N', term:'Norm', def:'A shared rule or expectation about how people in a society or group should behave in a given situation.', india:true, details:[{label:'Types',val:'Folkways (informal, minor), Mores (morally significant), Taboos (absolutely prohibited), Laws (formally codified).'},{label:'Key Feature',val:'Norms are enforced through sanctions — positive (rewards) and negative (punishments).'},{label:'India Example',val:'The norm of "respect for elders" in Indian families shapes how children address and interact with older relatives — a deeply internalized and socially enforced expectation.'}]},
+
+  // ── O ──
+  {letter:'O', term:'Objectivity', thinker:'Weber · Durkheim', def:'The quality of being free from personal bias, prejudice, and subjective values in the collection, analysis, and interpretation of data.', details:[{label:'Durkheim\'s View',val:'Treat social facts as things — objectively, externally, with empirical methods.'},{label:'Weber\'s Value-Freedom',val:'Wertfreiheit — the researcher must distinguish their own values from their scientific analysis. However, values inevitably shape what we choose to study.'},{label:'Criticism',val:'Feminist and postmodern sociologists argue complete objectivity is impossible — the researcher\'s position (standpoint) always shapes inquiry.'}]},
+  {letter:'O', term:'Organic Solidarity', thinker:'Durkheim', def:'The social cohesion in modern societies that results from the interdependence of people who perform specialized, differentiated functions.', details:[{label:'Contrast',val:'Mechanical solidarity (traditional societies) unites people through sameness and shared beliefs; organic solidarity unites them through difference and mutual dependence.'},{label:'Example',val:'A modern city where doctors, teachers, farmers, engineers, and sanitation workers all depend on each other — even though they share little in common.'},{label:'Risk',val:'Organic solidarity is more fragile — anomie can occur when the division of labour is forced or produces inequality rather than genuine interdependence.'}]},
+
+  // ── P ──
+  {letter:'P', term:'Patriarchy', thinker:'Millett · Walby', def:'A system of social structure and practices in which men dominate, oppress, and exploit women — operating at the levels of household, economy, state, culture, and sexuality.', india:true, details:[{label:'Walby\'s Six Structures',val:'Paid work, household production, sexuality, cultural institutions, male violence, and the state.'},{label:'India Example',val:'Patriarchy in India operates through son preference, dowry, restrictions on women\'s mobility, property rights biased toward male heirs, and impunity for domestic violence.'},{label:'Key Insight',val:'Patriarchy is not just individual sexism — it is a systemic structure that benefits men collectively, regardless of individual men\'s intentions.'}]},
+  {letter:'P', term:'Positivism', thinker:'Comte · Durkheim', def:'The view that sociology should model itself on the natural sciences — using observation, measurement, and objective analysis to discover the laws governing social life.', details:[{label:'Comte\'s Law of Three Stages',val:'Human knowledge passes through theological, metaphysical, and positive (scientific) stages. Sociology is the "queen of sciences" that applies positive methods to society.'},{label:'Durkheim\'s Application',val:'Social facts must be treated as external, objective things, studied through statistics and empirical observation — as in his classic study of suicide rates.'},{label:'Criticism',val:'Interpretivists (Weber, Schutz) argue that social life involves subjective meaning, which cannot be studied like physical phenomena.'}]},
+  {letter:'P', term:'Power', thinker:'Weber · Foucault · Lukes', def:'The ability to achieve one\'s will even in the face of resistance from others — to make decisions and impose them on others whether or not they consent.', india:true, details:[{label:'Weber\'s Definition',val:'"Power is the probability that one actor within a social relationship will be in a position to carry out his own will despite resistance."'},{label:'Foucault\'s View',val:'Power is not possessed but exercised — it flows through social relations, discourse, and institutions rather than being concentrated in a single source.'},{label:'Lukes\' Three Faces',val:'1. Direct power (A makes B do something); 2. Agenda-setting power (A controls what issues arise); 3. Ideological power (A shapes what B wants — the most insidious form).'},{label:'India Example',val:'Caste power operates at all three levels — direct exclusion, controlling political agendas, and shaping the self-image of the subordinated.'}]},
+  {letter:'P', term:'Prejudice', def:'A preconceived, usually unfavourable, opinion of a person or group based on their perceived membership in a social category, formed without sufficient knowledge.', details:[{label:'Key Feature',val:'Prejudice is an attitude — it may not always lead to action (discrimination). However, it often distorts perception and reinforces social hierarchies.'},{label:'Example',val:'Assuming that members of a particular caste or religious group are untrustworthy or inferior without basis in their individual character or action.'},{label:'Allport\'s Scale',val:'Prejudice can escalate from anti-locution (verbal expression) to avoidance, discrimination, physical attack, and extermination.'}]},
+
+  // ── R ──
+  {letter:'R', term:'Race', def:'A socially constructed category of human beings defined by perceived physical characteristics (skin colour, hair texture), which is used to create social hierarchies and distribute power.', details:[{label:'Key Insight',val:'Race is not a biological reality — genetic science has shown there are no meaningful biological races. But race as a social fact has immense real consequences.'},{label:'Racism',val:'The belief that races differ in inherent worth or ability, used to justify discrimination. Structural racism refers to how institutions produce racial disparities without explicit intent.'},{label:'India Context',val:'While race in the Western sense is debated, colourism (preference for lighter skin), caste, and Adivasi identity involve related dynamics of racialized hierarchy.'}]},
+  {letter:'R', term:'Rationalization', thinker:'Weber', def:'The historical process by which traditional values, relationships, and authority are replaced by calculation, efficiency, bureaucracy, and formal rules as the dominant mode of social organization.', details:[{label:'Weber\'s View',val:'Modernization is fundamentally a process of rationalization — the "disenchantment of the world." Magic and religion give way to science and law.'},{label:'Manifestation',val:'Bureaucracy is the purest organizational form of rationalization — impersonal, rule-governed, and efficient.'},{label:'Iron Cage',val:'Weber feared rationalization traps humanity in an "iron cage" — a world of formal rules and technical efficiency that leaves no room for spontaneity, meaning, or freedom.'}]},
+  {letter:'R', term:'Reference Group', thinker:'Merton · Hyman', def:'A group that an individual uses as a standard for self-evaluation and as a source of personal values, aspirations, and norms — regardless of whether they belong to it.', india:true, details:[{label:'Example',val:'A student comparing their academic achievement to peers at a top university, even if they study at a different institution — that elite institution is their reference group.'},{label:'India Example',val:'First-generation professionals comparing themselves to established urban elites — adopting their tastes, dress, and aspirations.'},{label:'Relative Deprivation',val:'Comparing oneself to a reference group can produce relative deprivation — feeling deprived not in absolute terms but relative to those one compares to.'}]},
+  {letter:'R', term:'Religion', thinker:'Durkheim · Weber · Marx', def:'A unified system of beliefs and practices relative to sacred things that unite adherents into a moral community.', india:true, details:[{label:'Durkheim\'s View',val:'Religion is fundamentally social — the sacred represents society itself. Rituals reinforce collective identity and solidarity.'},{label:'Weber\'s View',val:'Religion is a system of meaning that shapes economic behaviour. The Protestant Ethic created the cultural pre-conditions for capitalism.'},{label:'Marx\'s View',val:'"Religion is the opium of the people" — it alleviates suffering while preventing people from changing the social conditions that cause it.'},{label:'India',val:'Religion (Hinduism, Islam, Christianity, Sikhism, Buddhism) is a major organizer of social life, politics, and identity in India.'}]},
+  {letter:'R', term:'Role', thinker:'Parsons · Goffman', def:'The expected pattern of behaviour associated with a particular social status or position.', india:true, details:[{label:'Role vs Status',val:'Status is the position; role is the behaviour expected from someone occupying that position.'},{label:'Role Conflict',val:'When the demands of two or more roles contradict each other (e.g., a woman expected to be both a full-time professional and a full-time homemaker).'},{label:'Goffman\'s View',val:'People are like actors who play roles for particular audiences — "impression management" is the key social skill.'},{label:'India Example',val:'A woman occupies multiple roles — daughter-in-law, professional, mother, wife — whose demands frequently conflict in the context of Indian patriarchal family norms.'}]},
+
+  // ── S ──
+  {letter:'S', term:'Sanskritization', thinker:'Srinivas', def:'The process by which lower castes adopt the customs, rituals, beliefs, and lifestyle of the upper castes (particularly Brahmins) in order to claim higher ritual status over a period of time.', india:true, details:[{label:'Key Insight',val:'Srinivas showed that caste is not entirely rigid — lower castes can achieve upward mobility by emulating dominant castes, though the fundamental hierarchy of the system remains.'},{label:'Example',val:'A lower-caste community gives up beef consumption, adopts vegetarianism, begins wearing the sacred thread, and observes Brahminic rituals to claim higher purity status.'},{label:'Criticism',val:'Sanskritization is a mobility strategy within the caste system, not a challenge to it. It does not dismantle hierarchy — it merely repositions groups within it.'}]},
+  {letter:'S', term:'Secularization', thinker:'Weber · Wilson', def:'The declining social significance of religion in modern societies — the process by which religious beliefs, practices, and institutions lose their authority over public and private life.', india:true, details:[{label:'Arguments For',val:'Declining church attendance in the West; separation of religion from law, education, and medicine; growth of science as an alternative worldview.'},{label:'Arguments Against',val:'Religious revivalism globally; "desecularization" (Berger); fundamentalism as a modern phenomenon, not a survival of tradition.'},{label:'India Example',val:'India\'s Constitution mandates a secular state, but religion remains a central organizing force in politics, marriage, conflict, and identity — making India a complex case.'}]},
+  {letter:'S', term:'Social Change', def:'The alteration of culture, social structure, behaviour patterns, and social institutions over time.', india:true, details:[{label:'Causes',val:'Technology, population change, environment, cultural diffusion, social movements, economic forces, ideas (religion, ideology).'},{label:'Theories',val:'Evolutionary (progress through stages); Cyclical (rise and fall of civilizations); Conflict (change through struggle); Functionalist (change as adaptation to new needs).'},{label:'India Example',val:'The abolition of Sati (1829), women\'s right to vote (1947), reservation policies, and the Right to Information Act are all examples of legally-driven social change.'}]},
+  {letter:'S', term:'Social Cohesion', thinker:'Durkheim', def:'The bonds of solidarity, trust, shared values, and mutual support that hold a society or community together.', details:[{label:'Durkheim\'s Concern',val:'Modernity weakens traditional bonds, risking anomie. Social cohesion must be rebuilt through new institutions and professional associations.'},{label:'Measures',val:'Trust in institutions, civic participation, shared norms, absence of discrimination, inclusive identity.'},{label:'Threat',val:'Inequality, discrimination, and marginalization erode cohesion by excluding segments of society from the shared fabric.'}]},
+  {letter:'S', term:'Social Control', def:'The mechanisms, strategies, and institutions through which society encourages conformity to norms and discourages deviance.', india:true, details:[{label:'Formal Social Control',val:'Law, police, courts, prisons, school regulations — codified and enforced by official institutions.'},{label:'Informal Social Control',val:'Gossip, ostracism, praise, shame, family pressure, community surveillance — unwritten but often more powerful in daily life.'},{label:'India Example',val:'Khap panchayats exercise informal social control over marriage choices — imposing community norms through social pressure and sometimes violence.'}]},
+  {letter:'S', term:'Social Fact', thinker:'Durkheim', def:'Ways of acting, thinking, and feeling that are external to the individual, coercive, and general throughout a given society.', details:[{label:'Key Features',val:'Externality (exists outside individual consciousness), Constraint (exerts pressure on individuals), Generality (widespread in society).'},{label:'Examples',val:'Language, law, currency, marriage norms, suicide rates, religious beliefs — all exist before the individual and shape their behaviour.'},{label:'Significance',val:'Treating social facts as "things" (external, objective realities) was Durkheim\'s methodological foundation for scientific sociology.'}]},
+  {letter:'S', term:'Social Mobility', def:'The movement of individuals, families, or groups between different levels of the social stratification hierarchy.', india:true, details:[{label:'Intergenerational',val:'Change in social position between generations (parent vs child).'},{label:'Intragenerational',val:'Change in social position within an individual\'s own lifetime.'},{label:'India Example',val:'The expansion of education and reservation policies has produced unprecedented upward mobility for some Dalit and OBC families, though structural barriers remain powerful.'}]},
+  {letter:'S', term:'Social Stratification', def:'The structured and persistent ranking of social groups into layers (strata) with unequal access to resources, power, and prestige.', india:true, details:[{label:'Universal Features',val:'Found in all complex societies; is a characteristic of society, not of individuals; persists across generations; is supported by ideology.'},{label:'Systems',val:'Caste (ascribed, closed), Class (achieved, open), Estate (feudal Europe), Race (racial slavery, apartheid).'},{label:'India Example',val:'India has overlapping stratification systems — caste, class, gender, and religion all simultaneously produce hierarchies with intersecting effects.'}]},
+  {letter:'S', term:'Social Structure', def:'The relatively stable pattern of social arrangements and relationships — statuses, roles, groups, and institutions — that form the framework of society.', details:[{label:'Examples',val:'The family, class system, caste system, political institutions, economic system.'},{label:'Agency vs Structure',val:'A central debate: do structures constrain individuals (Durkheim, Parsons), do individuals create structures (symbolic interactionism), or do they mutually constitute each other (Giddens)?'},{label:'Significance',val:'Social structure makes social life predictable and enables cooperation, but it also reproduces inequality.'}]},
+  {letter:'S', term:'Socialization', def:'The lifelong process through which individuals learn and internalize the values, norms, beliefs, language, and roles of their society.', india:true, details:[{label:'Primary Socialization',val:'The first and most powerful stage, occurring in the family — children acquire language, emotional skills, and basic norms.'},{label:'Secondary Socialization',val:'Occurs through schools, peer groups, media, religion, and work — reinforcing and extending primary socialization.'},{label:'India Example',val:'Girls in many Indian families are socialized toward domestic roles, care duties, and deference to male authority from childhood — gender identity is produced through socialization, not biology.'}]},
+  {letter:'S', term:'Society', def:'A large, relatively self-sufficient group of people who share a territory, culture, and social institutions, and who interact within a common social system.', details:[{label:'Key Feature',val:'Society is more than the sum of its individuals — it has emergent properties (social facts, institutions, structures) that exist independently of any single member.'},{label:'Sociological View',val:'Sociology studies society as an object of inquiry — its structure, functioning, conflict, and change — not just individual behaviour.'},{label:'Types',val:'Hunting and gathering, pastoral, agrarian, industrial, post-industrial/information societies.'}]},
+  {letter:'S', term:'Solidarity', thinker:'Durkheim', def:'The social bond — the sense of unity, mutual obligation, and belonging — that holds society together.', details:[{label:'Mechanical Solidarity',val:'Solidarity based on sameness — shared beliefs, rituals, and collective conscience in traditional, undifferentiated societies.'},{label:'Organic Solidarity',val:'Solidarity based on difference — the interdependence that arises from specialized division of labour in modern societies.'},{label:'Significance',val:'Without solidarity, society dissolves into atomized individuals. Social institutions and culture maintain it.'}]},
+  {letter:'S', term:'Status', thinker:'Weber · Linton', def:'A socially defined position in a group or society that carries with it associated rights, duties, and expectations.', india:true, details:[{label:'Ascribed vs Achieved',val:'Ascribed status (birth-assigned: caste, gender) vs Achieved status (earned: doctor, IAS officer).'},{label:'Status Inconsistency',val:'When a person occupies high rank on one dimension and low rank on another — a wealthy Dalit, or a highly educated woman with little authority at home.'},{label:'India Example',val:'Caste provides ascribed status; the professional qualifications earned through education provide achieved status — tensions between them are central to India\'s social transformation.'}]},
+  {letter:'S', term:'Stereotype', def:'An oversimplified, fixed, and generalized image or belief about a particular group of people, applied uniformly to all members.', india:true, details:[{label:'Example',val:'Assuming all members of a particular caste, religion, or gender share the same characteristics, abilities, or values.'},{label:'Harm',val:'Stereotypes distort social perception, justify discrimination, and can become self-fulfilling when internalized by the stereotyped group.'},{label:'India Example',val:'The stereotype that Dalits are "naturally suited" to menial occupations — an ideology that historically justified caste-based occupational exclusion.'}]},
+  {letter:'S', term:'Surplus Value', thinker:'Marx', def:'The value produced by workers beyond what they receive as wages — the source of capitalist profit.', details:[{label:'Mechanism',val:'If a worker produces ₹10,000 of value per day and receives ₹3,000 in wages, the remaining ₹7,000 is surplus value appropriated by the capitalist.'},{label:'Key Insight',val:'Profit is not a reward for entrepreneurial risk — it is appropriated labour power. The wage relationship disguises this exploitation as a fair exchange.'},{label:'Significance',val:'Surplus value is the foundation of Marx\'s analysis of capitalism and class conflict.'}]},
+  {letter:'S', term:'Symbol', thinker:'Mead · Blumer', def:'Any object, gesture, word, image, or event that carries a socially shared meaning beyond its literal, physical form.', india:true, details:[{label:'Examples',val:'A national flag; the Om symbol; a white sari worn by a widow; a red bindi marking a married woman.'},{label:'Symbolic Interactionism',val:'Society is constructed through shared symbols. Humans act toward things on the basis of the meanings those things have for them, and meanings arise through social interaction.'},{label:'India Example',val:'The sacred thread (janeu) is a symbol of upper-caste Brahmin status — its wearing and refusal both carry deep social meaning.'}]},
+
+  // ── T ──
+  {letter:'T', term:'Totem', thinker:'Durkheim', def:'A sacred object, animal, or symbol that a social group identifies with and treats as sacred — used by Durkheim to argue that religious reverence is ultimately reverence for society itself.', india:true, details:[{label:'Durkheim\'s Argument',val:'By studying Australian Aboriginal totem worship, Durkheim argued that when people worship a totem, they are unknowingly worshipping the power of the community. Religion = society revering itself.'},{label:'Significance',val:'The totem becomes a collective emblem — it represents and reinforces group solidarity and identity.'},{label:'India Example',val:'Clan and lineage symbols in tribal communities of India (Gond, Bhil, Santali) function as totems — sacred objects connecting people to their community and ancestors.'}]},
+  {letter:'T', term:'Tradition', def:'Beliefs, customs, practices, and values inherited from the past and transmitted across generations, which provide continuity and social identity.', india:true, details:[{label:'Sociological View',val:'Tradition is not simply the "old" — it is selectively constructed and reinvented (Hobsbawm\'s "invention of tradition"). What appears ancient is often relatively recent.'},{label:'India Example',val:'"Sati" was claimed as an ancient tradition; British and Indian reformers challenged this claim, and historical research showed it was not universal or ancient.'},{label:'Tradition vs Modernity',val:'This is a false binary — many societies combine traditional and modern elements. Weber called this "traditional action" vs "rational action" as ideal types.'}]},
+  {letter:'T', term:'Tribe', def:'A social group defined by common ancestry, territory, language, and cultural practices, organized by kinship and lacking the formal, specialized institutions of modern states.', india:true, details:[{label:'India Context',val:'India has over 700 Scheduled Tribes (Adivasis), constituting about 8.6% of the population. They have distinct languages, cultures, and relationships to land.'},{label:'Colonial Impact',val:'British colonial administration classified and froze tribal identities. Forest laws restricted tribal access to their traditional territories.'},{label:'Key Sociologists',val:'Verrier Elwin (protection of tribal identity), G.S. Ghurye (integration into Hindu mainstream) — their debate shaped post-independence tribal policy.'}]},
+
+  // ── U ──
+  {letter:'U', term:'Urbanization', def:'The process by which an increasing proportion of a population lives in urban areas (cities and towns), accompanied by changes in economic activity, social organization, and culture.', india:true, details:[{label:'Causes',val:'Industrialization, rural poverty and unemployment (push factors), urban employment and services (pull factors).'},{label:'Sociological Impact',val:'Breaks down traditional communities, creates anonymity (Simmel\'s "Metropolis"), generates new forms of social solidarity and subcultures.'},{label:'India Example',val:'India\'s urban population crossed 35% and is rapidly growing. Cities like Mumbai and Delhi are megacities where rural migrants encounter new class, caste, and cultural dynamics.'}]},
+
+  // ── V ──
+  {letter:'V', term:'Value', def:'A deeply held belief about what is good, right, desirable, and worthwhile — which shapes behaviour and provides standards for evaluating actions.', india:true, details:[{label:'Examples',val:'Equality, freedom, justice, loyalty, respect for elders, non-violence.'},{label:'Sociological Interest',val:'Values are not universal — they vary across cultures and class positions. Their origin, distribution, and change are sociological questions.'},{label:'India Example',val:'The value of "seva" (selfless service) is deeply embedded in Indian culture through religious and community traditions, shaping voluntary and care work.'}]},
+  {letter:'V', term:'Violence (Symbolic)', thinker:'Bourdieu', def:'A form of social domination that is exercised with the implicit complicity of those who experience it — where subordinate groups accept the legitimation of their own domination.', india:true, details:[{label:'Key Idea',val:'Symbolic violence is not physical but operates through the misrecognition of power relations as natural, legitimate, or common sense.'},{label:'Example',val:'A working-class student who considers themselves intellectually inferior to upper-class peers has internalized symbolic violence — the educational system\'s ranking feels fair, not like a class-based judgment.'},{label:'India Example',val:'Dalits who accept that their caste pollution is spiritually real experience symbolic violence — the dominant caste\'s ideology has been internalized.'}]},
+
+  // ── W ──
+  {letter:'W', term:'Welfare State', def:'A system of government in which the state protects and promotes the economic and social well-being of its citizens through policies on health, education, housing, and social security.', india:true, details:[{label:'Example',val:'The National Health Service (NHS) in the UK; MGNREGA, PDS, Jan Dhan, Ayushman Bharat in India.'},{label:'Sociological Significance',val:'The welfare state represents the institutionalization of rights — the idea that all citizens are entitled to basic security regardless of market position.'},{label:'India',val:'India has a welfare orientation without a comprehensive welfare state — large poverty-alleviation programmes coexist with underfunded public health and education systems.'}]},
+  {letter:'W', term:'World-Systems Theory', thinker:'Wallerstein', def:'A macro-sociological framework that views the modern world as a single capitalist economic system divided into core, semi-periphery, and periphery zones with unequal power and exchange.', india:true, details:[{label:'Core',val:'Rich, industrialized nations that dominate global production and finance (USA, Western Europe, Japan).'},{label:'Periphery',val:'Poor, developing nations that supply raw materials and cheap labour, and are structurally disadvantaged in global trade.'},{label:'Semi-periphery',val:'Intermediate nations (Brazil, India, China) that exploit the periphery while being exploited by the core.'},{label:'India Example',val:'India occupies a complex semi-peripheral position — a growing IT and manufacturing hub, yet with massive internal inequality and dependence on core-country markets.'}]},
+
+  // ── X ──
+  {letter:'X', term:'Xenophobia', def:'An intense fear, hostility, or prejudice directed toward people from other countries, cultures, or groups perceived as foreign or alien.', india:true, details:[{label:'Example',val:'Hostility toward migrants from other regions or nations, scapegoating them for unemployment, crime, or cultural change.'},{label:'India Example',val:'Anti-Northeast Indian sentiment in mainland cities, or hostility toward Bangladeshi migrants in Assam, are forms of xenophobia embedded in regional and ethnic politics.'},{label:'Related',val:'Ethnocentrism (judging other cultures as inferior), racism, and nativism all overlap with xenophobia.'}]},
+
+  // ── Y ──
+  {letter:'Y', term:'Youth Subculture', thinker:'Hall · Hebdige', def:'The distinctive values, practices, styles, and identities developed by young people as a response to their class position, social exclusion, or cultural experience.', india:true, details:[{label:'Birmingham School',val:'Stuart Hall and the CCCS analysed how working-class youth subcultures (Mods, Punks, Teddy Boys) represent a symbolic resistance to dominant culture.'},{label:'Hebdige\'s Contribution',val:'Subcultures express resistance through style — clothing, music, language — appropriating mainstream symbols and giving them subversive meanings.'},{label:'India Example',val:'Urban youth hip-hop, Dalit pride movements, and student political cultures in JNU or BHU represent subcultural identities where youth articulate resistance to caste, class, and gender norms.'}]},
+
+  // ── Z ──
+  {letter:'Z', term:'Zero-Sum (Power and Conflict)', def:'A situation in which one group\'s gain in power or resources comes directly at the expense of another group\'s loss — a conflict where the total does not expand.', details:[{label:'Example',val:'In the view of conflict theorists, political power under capitalism is zero-sum — the more power the ruling class holds, the less the working class has.'},{label:'Non-zero-sum Alternative',val:'Some theorists (Parsons) argue power can be collectively expanded — a growing economy can benefit all groups (non-zero-sum). Conflict theorists dispute this.'},{label:'Application',val:'The zero-sum concept applies to debates on reservation (if OBCs gain seats, General category perceives a loss), land redistribution, and affirmative action.'}]}
+];
+
+// ═══════════════════════════════════════
+// BUILD UI
+// ═══════════════════════════════════════
+const letters = [...new Set(GLOSSARY.map(e => e.letter))].sort();
+let activeFilter = 'all';
+
+function buildAlphaNav() {
+  const nav = document.getElementById('alphaNav');
+  const counts = {};
+  GLOSSARY.forEach(e => counts[e.letter] = (counts[e.letter]||0)+1);
+  letters.forEach(l => {
+    const a = document.createElement('a');
+    a.href = '#letter-'+l;
+    a.className = 'alpha-letter';
+    a.dataset.letter = l;
+    a.innerHTML = `<span>${l}</span><span class="count">${counts[l]}</span>`;
+    a.addEventListener('click', (ev) => {
+      document.querySelectorAll('.alpha-letter').forEach(x => x.classList.remove('active'));
+      a.classList.add('active');
+    });
+    nav.appendChild(a);
+  });
+}
+
+function buildGlossary() {
+  const container = document.getElementById('glossaryContent');
+  container.innerHTML = '';
+  letters.forEach(letter => {
+    const entries = GLOSSARY.filter(e => e.letter === letter);
+    const section = document.createElement('div');
+    section.className = 'letter-section';
+    section.dataset.letter = letter;
+    section.innerHTML = `
+      <span class="letter-anchor" id="letter-${letter}"></span>
+      <div class="letter-heading">
+        <span class="letter-big">${letter}</span>
+        <div class="letter-info">
+          <span class="letter-name">${getLetterWord(letter)}</span>
+          <span class="letter-n">${entries.length} term${entries.length>1?'s':''}</span>
+        </div>
+      </div>`;
+    entries.forEach(entry => {
+      const div = document.createElement('div');
+      div.className = 'entry';
+      div.dataset.letter = letter;
+      div.dataset.thinker = entry.thinker ? 'yes' : '';
+      div.dataset.india = entry.india ? 'yes' : '';
+      div.dataset.text = (entry.term + ' ' + (entry.thinker||'') + ' ' + entry.def + ' ' +
+        (entry.details||[]).map(d=>d.label+' '+d.val).join(' ')).toLowerCase();
+
+      const detailsHtml = (entry.details||[]).map(d =>
+        `<div class="detail-block"><span class="detail-label">${d.label}</span><div class="detail-val">${d.val}</div></div>`
+      ).join('');
+
+      div.innerHTML = `
+        <div class="entry-top">
+          <span class="term">${entry.term}</span>
+          ${entry.thinker ? `<span class="thinker-pill">${entry.thinker}</span>` : ''}
+          <span class="toggle-hint"></span>
+        </div>
+        <div class="definition">${entry.def}</div>
+        <div class="details">${detailsHtml}</div>`;
+
+      div.addEventListener('click', () => div.classList.toggle('open'));
+      section.appendChild(div);
+    });
+    container.appendChild(section);
+  });
+  updateCount();
+}
+
+function getLetterWord(l) {
+  const words = {A:'Agency',B:'Base',C:'Culture',D:'Deviance',E:'Exchange',F:'Function',
+    G:'Gender',H:'Hegemony',I:'Identity',J:'Joint Family',K:'Kinship',L:'Labelling',
+    M:'Modernity',N:'Norm',O:'Organic',P:'Power',Q:'—',R:'Religion',S:'Stratification',
+    T:'Tradition',U:'Urbanization',V:'Values',W:'Welfare',X:'Xenophobia',Y:'Youth',Z:'Zero-Sum'};
+  return words[l] || '';
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  applyFilters(q);
+}
+
+function setFilter(type, el) {
+  activeFilter = type;
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  applyFilters(document.getElementById('searchInput').value.toLowerCase().trim());
+}
+
+function applyFilters(q='') {
+  let visible = 0;
+  document.querySelectorAll('.entry').forEach(entry => {
+    const matchSearch = q === '' || entry.dataset.text.includes(q);
+    const matchFilter =
+      activeFilter === 'all' ||
+      (activeFilter === 'thinker' && entry.dataset.thinker === 'yes') ||
+      (activeFilter === 'india' && entry.dataset.india === 'yes');
+    const show = matchSearch && matchFilter;
+    entry.classList.toggle('hidden', !show);
+    if (show) visible++;
+  });
+  document.querySelectorAll('.letter-section').forEach(section => {
+    const anyVisible = section.querySelectorAll('.entry:not(.hidden)').length > 0;
+    section.classList.toggle('hidden', !anyVisible);
+  });
+  document.getElementById('termCount').textContent = visible + (visible===1?' term':' terms');
+}
+
+function updateCount() {
+  document.getElementById('termCount').textContent = GLOSSARY.length + ' terms';
+}
+
+buildAlphaNav();
+buildGlossary();
+</script>
+</body>
+</html>
